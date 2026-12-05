@@ -1,6 +1,19 @@
 {
+	"description": "Go library for the Free Games API. The GamerPower API provides access to a vast collection of free games, in-game loot, and ongoing giveaways without any restrictions or the need for authentication. Users can retrieve giveaway data through simple HTTP GET requests, making integration easy and seamless for developers and gamers alike.",
+	"topics": [
+		"api",
+		"api-client",
+		"api-library",
+		"gamerpower",
+		"gamerpower-api",
+		"go",
+		"golang",
+		"integration",
+		"openapi",
+		"openapi3"
+	],
 	"coverage": 100,
-	"devtoolVersion": "v0.0.0-20261204161210-930fec5c4afc",
+	"devtoolVersion": "v0.0.0-20261205211647-340f2ef78d01",
 	"kind": "apilib",
 	"tools": {
 		"golangci-lint": "v2.15.0",
