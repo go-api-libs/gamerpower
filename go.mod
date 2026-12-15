@@ -11,7 +11,7 @@ tool (
 
 require (
 	github.com/MarkRosemaker/jsonutil v0.0.0-20261214170254-97b2b154f167
-	github.com/go-api-libs/api v0.0.0-20261215012401-2bcf416e5c87
+	github.com/go-api-libs/api v0.0.0-20261215110713-e60bf29cb59f
 )
 
 require (
