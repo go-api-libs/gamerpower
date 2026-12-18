@@ -13,6 +13,7 @@ import (
 	"testing"
 
 	"github.com/go-api-libs/api"
+	"github.com/go-api-libs/api/server"
 )
 
 // TestFake_Unimplemented calls each operation through the server of a fake that implements none: the server must read
@@ -96,4 +97,39 @@ func TestFake_Answered(t *testing.T) {
 			t.Fatal(err)
 		}
 	})
+}
+
+// failing answers ListGiveaways with the error it holds.
+type failing struct {
+	UnimplementedService
+
+	err error
+}
+
+func (f failing) ListGiveaways(context.Context) (Giveaways, error) {
+	return nil, f.err
+}
+
+// TestFake_Errors checks how the server writes what an operation fails with: a server.Reply as it is, with its body or
+// none, a server.Error with its code, and any other error as 500 Internal Server Error.
+func TestFake_Errors(t *testing.T) {
+	for _, tc := range []struct {
+		err  error
+		want int
+	}{
+		{&server.Reply{Code: http.StatusTeapot}, http.StatusTeapot},
+		{&server.Reply{Code: http.StatusConflict, Body: map[string]string{"reason": "busy"}}, http.StatusConflict},
+		{server.NewError(http.StatusForbidden, errors.New("not yours")), http.StatusForbidden},
+		{errors.New("broken"), http.StatusInternalServerError},
+	} {
+		mux := http.NewServeMux()
+		RegisterService(failing{err: tc.err}, mux, "/api")
+
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/giveaways", nil))
+
+		if rec.Code != tc.want {
+			t.Errorf("%v: got %d, want %d", tc.err, rec.Code, tc.want)
+		}
+	}
 }
