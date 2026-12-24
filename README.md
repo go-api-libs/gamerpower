@@ -10,6 +10,7 @@ The GamerPower API provides access to a vast collection of free games, in-game l
 - [**Go Reference**](https://pkg.go.dev/github.com/go-api-libs/gamerpower): API documentation.
 - [**API documentation**](https://www.gamerpower.com/api-read): The official API documentation.
 - [**OpenAPI Specification**](./api/openapi.json): The OpenAPI 3.1.0 specification.
+- [**freepublicapis.com**](https://freepublicapis.com/free-games-api): The catalog this library was started from.
 
 ## Contributing
 
