@@ -14,6 +14,7 @@
 	],
 	"coverage": 92.4,
 	"devtoolVersion": "v0.0.0-20261225215823-b794d4ecdbfb",
+	"reviewed": "2026-12-26T12:36:27Z",
 	"kind": "apilib",
 	"tools": {
 		"golangci-lint": "v2.16.0",
