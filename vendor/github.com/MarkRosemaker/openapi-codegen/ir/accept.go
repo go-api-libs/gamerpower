@@ -35,12 +35,14 @@ func (rs Responses) chosenBy(p *openapi.Parameter) bool {
 }
 
 // Accept is the media type the client asks for: the one a success comes in, or "" where it comes in none or in
-// several. It is "" too for a range, and for JSON by another name, see extensionJSON, as an API that calls it
-// text/html may answer a request for that with a page.
+// several. It is "" too for a range, for JSON by another name, see extensionJSON, as an API that calls it text/html may
+// answer a request for that with a page, and for bytes or a stream: the type of a file is what comes in the end, often
+// from another host, and an API may refuse to be asked for it.
 func (op Operation) Accept() string {
 	types := op.Responses.successTypes()
 	if len(types) != 1 || strings.Contains(types[0], "*") || slices.ContainsFunc(op.Responses, func(r Response) bool {
-		return r.IsSuccess && r.Answer == nil && r.IsJSON() && !strings.Contains(r.ContentType, "json")
+		return r.IsSuccess && r.Answer == nil &&
+			(r.IsRawBytes || r.IsStream || r.IsJSON() && !strings.Contains(r.ContentType, "json"))
 	}) {
 		return ""
 	}

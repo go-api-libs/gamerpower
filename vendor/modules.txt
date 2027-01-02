@@ -21,7 +21,7 @@ github.com/MarkRosemaker/jsonutil
 # github.com/MarkRosemaker/openapi v0.0.0-20270102050307-712b65c1ad42
 ## explicit; go 1.27
 github.com/MarkRosemaker/openapi
-# github.com/MarkRosemaker/openapi-codegen v0.0.0-20270102050714-e5c60c8ab04e
+# github.com/MarkRosemaker/openapi-codegen v0.0.0-20270102153503-780855d9bf4c
 ## explicit; go 1.27
 github.com/MarkRosemaker/openapi-codegen
 github.com/MarkRosemaker/openapi-codegen/cmd/openapi-codegen
